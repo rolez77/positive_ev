@@ -1,15 +1,15 @@
 import requests
 
-from config import apiKey, ODDS_BASE_URL
+from src.config import apiKey, ODDS_BASE_URL, REGIONS, MARKETS, ODDS_FORMAT
 
 def fetch_odds():
 
     url = f"{ODDS_BASE_URL}/sports/basketball_nba/odds"
     params = {
         "apiKey": apiKey,
-        "regions": "us,eu",
-        "markets": "h2h",
-        "oddsFormat": "american",
+        "regions": REGIONS,
+        "markets": MARKETS,
+        "oddsFormat": ODDS_FORMAT,
 
     }
     res = requests.get(url, params = params, timeout = 10)
@@ -17,16 +17,16 @@ def fetch_odds():
     res.raise_for_status()
 
    
+    odds = res.json()
 
-    print(f"Got {len(res)} games.\n")
-    print(res[0])
     print("Credits remaining: ", res.headers.get("x-requests-remaining"))
-    return res.json
+    return odds
 
 
 if __name__ == "__main__":
 
     odds = fetch_odds()
 
+    print(f"Got {len(odds)} games.\n")
     if odds:
         print(odds[0])
